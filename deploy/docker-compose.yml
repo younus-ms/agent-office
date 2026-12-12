@@ -1,0 +1,38 @@
+# Agent Office behind Caddy (automatic HTTPS when you give it a domain).
+# 1. replace office.example.com with your domain
+# 2. docker compose up -d
+services:
+  office:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    restart: unless-stopped
+    environment:
+      OFFICE_HOST: 0.0.0.0
+      PORT: "4173"
+      OFFICE_SECURE_COOKIE: "1"
+      OFFICE_TRUST_PROXY: "1"
+      # Put a long random string here, or let the container create data/.data-key.
+      OFFICE_DATA_KEY: "${OFFICE_DATA_KEY:-}"
+    volumes:
+      - office-data:/app/data
+    expose:
+      - "4173"
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on:
+      - office
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+
+volumes:
+  office-data:
+  caddy-data:
+  caddy-config:
