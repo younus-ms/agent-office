@@ -1,0 +1,14 @@
+{
+  "name": "Agent Office",
+  "short_name": "Office",
+  "description": "An office of AI agents with a manager, skills and token accounting.",
+  "start_url": "/standalone",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f4f6f9",
+  "theme_color": "#2f5bea",
+  "dir": "auto",
+  "icons": [
+    { "src": "/assets/logo.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
