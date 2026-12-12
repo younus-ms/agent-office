@@ -1,0 +1,32 @@
+# systemd unit for a plain Linux server.
+# 1. copy the project to /opt/agent-office
+# 2. useradd -r -s /usr/sbin/nologin agentoffice && chown -R agentoffice /opt/agent-office
+# 3. cp deploy/agent-office.service /etc/systemd/system/
+# 4. systemctl daemon-reload && systemctl enable --now agent-office
+[Unit]
+Description=Agent Office
+After=network.target
+
+[Service]
+Type=simple
+User=agentoffice
+Group=agentoffice
+WorkingDirectory=/opt/agent-office
+Environment=NODE_ENV=production
+Environment=OFFICE_HOST=127.0.0.1
+Environment=PORT=4173
+Environment=OFFICE_TRUST_PROXY=1
+Environment=OFFICE_SECURE_COOKIE=1
+# Optional: put OFFICE_DATA_KEY and OFFICE_ADMIN_PASSWORD here.
+EnvironmentFile=-/etc/agent-office.env
+ExecStart=/usr/bin/node /opt/agent-office/server.js
+Restart=always
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/agent-office/data
+
+[Install]
+WantedBy=multi-user.target
