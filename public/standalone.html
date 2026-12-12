@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Agent Office - Phone</title>
+  <meta name="theme-color" content="#2f5bea">
+  <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="sa-shell">
+    <div class="row between" style="margin-bottom:10px">
+      <div class="brand"><img src="/assets/logo.svg" alt=""><span id="satitle">Agent Office</span></div>
+      <div class="row">
+        <button class="btn ghost sm" id="salang">English</button>
+        <a class="btn ghost sm" href="/" id="safull">النسخة الكاملة</a>
+      </div>
+    </div>
+
+    <div class="sa-tabs">
+      <button class="btn" data-tab="ask" id="tab-ask">اسأل</button>
+      <button class="btn" data-tab="agents" id="tab-agents">الوكلاء</button>
+      <button class="btn" data-tab="providers" id="tab-providers">المزوّد</button>
+      <button class="btn" data-tab="history" id="tab-history">السجل</button>
+      <button class="btn" data-tab="backup" id="tab-backup">نسخة احتياطية</button>
+    </div>
+
+    <div id="panel-ask" class="panel">
+      <div class="card" style="margin-bottom:12px">
+        <label class="field"><span id="sa-ask-label">ما المطلوب؟</span>
+          <textarea id="sa-text" style="min-height:96px"></textarea></label>
+        <div class="row">
+          <select id="sa-agent" style="max-width:220px"></select>
+          <button class="btn primary" id="sa-run">تشغيل</button>
+        </div>
+        <div id="sa-status" class="small muted" style="margin-top:8px"></div>
+      </div>
+      <div class="card" id="sa-out-card" style="display:none">
+        <h3 id="sa-out-title"></h3>
+        <div class="output" id="sa-out"></div>
+      </div>
+    </div>
+
+    <div id="panel-agents" class="panel hidden">
+      <div class="card" style="margin-bottom:12px">
+        <h3 id="sa-newagent">وكيل جديد</h3>
+        <label class="field"><span id="sa-name-l">الاسم</span><input type="text" id="sa-name"></label>
+        <label class="field"><span id="sa-role-l">الدور</span><input type="text" id="sa-role"></label>
+        <label class="field"><span id="sa-skills-l">المهارات</span><input type="text" id="sa-skills" placeholder="marketing, writing"></label>
+        <button class="btn primary" id="sa-addagent">إضافة</button>
+      </div>
+      <div class="card"><div id="sa-agentlist"></div></div>
+    </div>
+
+    <div id="panel-providers" class="panel hidden">
+      <div class="card" style="margin-bottom:12px">
+        <h3 id="sa-prov-h">مزوّد الذكاء الاصطناعي</h3>
+        <label class="field"><span id="sa-prov-l">المزوّد</span>
+          <select id="sa-provider">
+            <option value="openai">OpenAI-compatible (DeepSeek, OpenAI, GLM, Qwen, Kimi, Groq, OpenRouter)</option>
+            <option value="anthropic">Claude (Anthropic)</option>
+            <option value="gemini">Gemini (Google)</option>
+          </select></label>
+        <label class="field"><span id="sa-base-l">العنوان (base URL)</span><input type="text" id="sa-base" dir="ltr" placeholder="https://api.deepseek.com/v1"></label>
+        <label class="field"><span id="sa-model-l">الموديل</span><input type="text" id="sa-model" dir="ltr" placeholder="deepseek-chat"></label>
+        <label class="field"><span id="sa-key-l">مفتاح API</span><input type="password" id="sa-key" dir="ltr" autocomplete="off"></label>
+        <div class="row">
+          <button class="btn" id="sa-paste">الصق</button>
+          <button class="btn primary" id="sa-savekey">حفظ</button>
+        </div>
+        <p class="offline-note muted" id="sa-warn" style="margin-top:10px"></p>
+      </div>
+      <div class="card"><div id="sa-provstate"></div></div>
+    </div>
+
+    <div id="panel-history" class="panel hidden">
+      <div class="card"><div id="sa-history"></div></div>
+    </div>
+
+    <div id="panel-backup" class="panel hidden">
+      <div class="card">
+        <p class="small muted" id="sa-backup-note"></p>
+        <div class="row">
+          <button class="btn" id="sa-export">تصدير نسخة</button>
+          <label class="btn" style="cursor:pointer">استيراد<input type="file" id="sa-import" accept="application/json" class="hidden"></label>
+          <button class="btn danger" id="sa-wipe">مسح كل البيانات</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div id="toasts"></div>
+  <script src="/standalone.js"></script>
+</body>
+</html>
