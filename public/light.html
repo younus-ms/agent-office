@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agent Office - Light</title>
+  <meta name="theme-color" content="#2f5bea">
+  <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="light-shell">
+    <div class="row between" style="margin-bottom:12px">
+      <div class="brand"><img src="/assets/logo.svg" alt=""><span id="lb">Agent Office</span></div>
+      <div class="row">
+        <button class="btn ghost sm" id="llang">English</button>
+        <a class="btn ghost sm" href="/" id="lfull"></a>
+      </div>
+    </div>
+
+    <div id="llogin" class="card hidden">
+      <h2 id="llogin-title"></h2>
+      <form id="lform">
+        <label class="field"><span data-i18n="auth.username"></span><input type="text" id="lu" autocomplete="username" required></label>
+        <label class="field"><span data-i18n="auth.password"></span><input type="password" id="lp" autocomplete="current-password" required></label>
+        <div id="lerr" class="badge bad hidden" style="margin-bottom:8px"></div>
+        <button class="btn primary" type="submit" style="width:100%" data-i18n="auth.login"></button>
+      </form>
+    </div>
+
+    <div id="lmain" class="hidden">
+      <div class="card" style="margin-bottom:12px">
+        <label class="field"><span id="lask"></span>
+          <textarea id="ltext" style="min-height:70px"></textarea></label>
+        <div class="row">
+          <input type="text" id="lskills" style="max-width:220px" placeholder="skills">
+          <button class="btn primary" id="lgo"></button>
+        </div>
+        <div id="lresult" class="small muted" style="margin-top:8px"></div>
+      </div>
+      <div class="card" style="margin-bottom:12px">
+        <h2 id="lagents"></h2>
+        <div id="llist"></div>
+      </div>
+      <div class="card">
+        <h2 id="lrecent"></h2>
+        <div id="ltasks"></div>
+      </div>
+    </div>
+  </div>
+  <div id="toasts"></div>
+  <script src="/light.js"></script>
+</body>
+</html>
