@@ -1,0 +1,16 @@
+{
+  "name": "agent-office",
+  "version": "7.0.0",
+  "description": "Agent Office: multi-agent AI office (manager, agents, skills, providers, token accounting). Zero runtime dependencies.",
+  "main": "server.js",
+  "engines": { "node": ">=18.17" },
+  "scripts": {
+    "start": "node server.js",
+    "start:light": "node server.js --light",
+    "test": "node tests/run.js",
+    "seed": "node scripts/seed-demo.js",
+    "reset-admin": "node scripts/reset-admin.js"
+  },
+  "license": "MIT",
+  "private": true
+}
