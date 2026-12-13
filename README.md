@@ -56,7 +56,7 @@ node server.js
 
 ### الملفات الجاهزة على Drive
 
-https://drive.google.com/drive/folders/1rQ4IllLQZt7q_tcsxM2za0WncMagh6J_
+Packaged builds and binaries are available from the project owner.
 
 - `agent-office-7.0.0.zip` نسخة السيرفر
 - `agent-office-6.0.x.apk` تطبيق أندرويد من مرحلة سابقة، مش موجود في المستودع ده
@@ -117,7 +117,7 @@ Not tested:
 
 ### Files on Drive
 
-https://drive.google.com/drive/folders/1rQ4IllLQZt7q_tcsxM2za0WncMagh6J_
+Packaged builds and binaries are available from the project owner.
 
 - `agent-office-7.0.0.zip`: the server build
 - `agent-office-6.0.x.apk`: an Android app from an earlier stage, not part of this repository
