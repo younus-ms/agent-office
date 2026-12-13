@@ -1,125 +1,89 @@
-# Agent Office / مكتب الوكلاء
+<div dir="rtl">
 
-![screenshot](docs/screenshot.png)
+# Agent Office — مكتب الوكلاء
+
+</div>
+
+# Agent Office
+
+> **مكتب وكلاء ذكاء اصطناعي محلي: أدوار ومهام ومحركات ومتابعة.**
+>
+> A local office of AI agents: roles, tasks, engines and oversight.
+
+<div dir="rtl">
+
+## عن المشروع
+
+مكتب وكلاء ذكاء اصطناعي بيشتغل على جهازك: تضيف وكلاء، لكل واحد دور ومحرك ومجلد وذاكرة، والمدير بيوزّع المهام حسب المهارات. فيه صندوق وارد وصادر، لوحة مهام، حدود استهلاك لكل وكيل، مستخدمين وحسابات، ومزودين (DeepSeek، OpenAI، Claude، Gemini، GLM، Qwen، Kimi، Manus، OpenRouter، Groq، موديلات محلية). موجّه لفرق صغيرة وفرديين عايزين يشغّلوا أكثر من وكيل على مشروع واحد بترتيب، ونسخة خفيفة لماشين أضعف.
+
+</div>
+
+## About
+
+An AI agent office that runs on your own machine: you add agents, each with a role, an engine, a folder and memory, and a manager routes tasks by required skills. It has an inbox and outbox, a kanban board, per-agent usage limits, users and accounts, and many providers (DeepSeek, OpenAI, Claude, Gemini, GLM, Qwen, Kimi, Manus, OpenRouter, Groq, local models). Built for small teams and solo builders who want several agents on one project without chaos, plus a lighter edition for weaker machines.
+
+<div dir="rtl">
+
+## لقطات من التطبيق
+
+</div>
+
+<table>
+<tr><td align="center"><img src="docs/screenshots/01-login.png" width="440" alt="Sign-in"><br><sub>تسجيل الدخول · Sign-in</sub></td><td align="center"><img src="docs/screenshots/02-office.png" width="440" alt="Office and tasks"><br><sub>المكتب والمهام · Office and tasks</sub></td></tr>
+<tr><td align="center"><img src="docs/screenshots/03-tasks.png" width="440" alt="Task board"><br><sub>لوحة المهام · Task board</sub></td><td align="center"><img src="docs/screenshots/04-agents.png" width="440" alt="Agents and roles"><br><sub>الوكلاء وأدوارهم · Agents and roles</sub></td></tr>
+<tr><td align="center"><img src="docs/screenshots/05-settings.png" width="440" alt="Settings"><br><sub>الإعدادات · Settings</sub></td><td align="center"><img src="docs/screenshots/06-mobile.png" width="440" alt="Mobile view"><br><sub>على الموبايل · Mobile view</sub></td></tr>
+</table>
+
+<div dir="rtl">
+
+## المزايا
+
+- وكلاء بأدوار ومحركات ومجلدات وذاكرة مستقلة
+- مدير بيوزّع المهام حسب المهارات
+- صندوق وارد/صادر ولوحة مهام لكل وكيل
+- حدود استهلاك وتوكنات لكل وكيل ولكل مستخدم
+- مزودون متعددون مع محرك تجريبي بدون إنترنت
+- نسخة خفيفة، وتشغيل على LAN، وبناء Vercel وووردبريس وأندرويد
+
+</div>
+
+## Features
+
+- Agents with their own role, engine, folder and memory
+- A manager that routes tasks by required skills
+- Inbox/outbox and a task board per agent
+- Usage limits and token accounting per agent and per user
+- Many providers plus an offline demo engine
+- A light edition, LAN mode, and Vercel, WordPress and Android builds
+
+<div dir="rtl">
+
+## التشغيل
+
+</div>
+
+```bash
+npm start                 # http://localhost:4173
+node scripts/seed-demo.js  # demo agents and tasks
+npm run start:light        # lighter edition
+```
+
+<div dir="rtl">
+
+أول تشغيل بيعمل حساب مدير ويحفظ كلمة مروره في `data/initial-admin.txt`.
+
+</div>
+
+First run creates an admin account and writes its password to `data/initial-admin.txt`.
+
+## Tech stack
+
+Node.js (no external runtime deps for the core server), HTML/CSS/JavaScript UI, JSON/file storage
 
 ---
 
-## العربية
+<div dir="rtl">
 
-### ما هو المشروع
+الملفات التنفيذية الجاهزة (APK / HTML مبني / ZIP) تُطلب من صاحب المشروع.
 
-مكتب وكلاء ذكاء اصطناعي: غرفة فيها مكاتب، كل مكتب لوكيل له دور ومهارات ومحرك وذاكرة ومجلد حقيقي على القرص. المدير بيقرأ الطلب، ويقيّم كل وكيل على المهارات المطلوبة، ويسلّم الشغل لأقرب وكيل. كل حاجة بتتسجل في سجل قابل للتصدير.
-
-سيرفر Node واحد بدون أي حزم خارجية: لا `npm install`، لا قاعدة بيانات خارجية، لا خدمة سحابية. انسخ المجلد وشغّل `node server.js`. البيانات في ملف واحد `data/office.json`.
-
-### اللي بيعمل
-
-- شاشة المكتب: مكاتب لكل وكيل، حالة كل مكتب، واستهلاك التوكنات لكل وكيل، وبطاقات مقروءة على الموبايل.
-- المدير بيوزّع المهام حسب المهارات، مع حد توكنات يومي لكل وكيل وحدود الباقة مطبقة وقت التشغيل.
-- مزودون جاهزون: DeepSeek، OpenAI، Claude، Gemini، GLM، Qwen، Kimi، Manus، OpenRouter، Groq، وأي مزود متوافق مع OpenAI، بالإضافة إلى محرك تجريبي يشتغل بدون إنترنت، وموديل محلي عبر llama-server أو Ollama أو LM Studio.
-- مفاتيح API لكل مستخدم مشفّرة بـ AES-256-GCM، وما بترجعش كاملة أبدًا.
-- مستخدمون بثلاثة أدوار، باقات اشتراك بحدود فعلية، حاسبة توكنات مع تنبيه قبل النفاد، لوحة مهام، وسجلات قابلة للتصدير JSONL و CSV.
-- عربي وإنجليزي مع لغة افتراضية من الإعدادات.
-- واجهة كاملة، ونسخة خفيفة على `/light`، وصفحة موبايل على `/standalone` بتحفظ الوكلاء والمفاتيح والتاريخ على الجهاز نفسه وتكلّم المزود مباشرة وتعمل طابور للمهام وقت انقطاع الشبكة.
-
-### التشغيل
-
-المتطلب: Node.js 18.17 أو أحدث. مافيش `npm install`.
-
-```bash
-node server.js
-```
-
-العنوان: http://localhost:4173
-
-- أول تشغيل بيعمل حساب مدير ويطبع كلمة المرور ويحفظها في `data/initial-admin.txt`. غيّرها من صفحة المستخدمين وبعدها امسح الملف.
-- بيانات تجريبية (بعد ما السيرفر يقوم): `node scripts/seed-demo.js`
-- النسخة الخفيفة: `node server.js --light` ثم http://localhost:4173/light
-- صفحة الموبايل: http://localhost:4173/standalone
-- ويندوز: `start-windows.bat` (الجهاز نفسه)، `start-light-windows.bat` (الواجهة الخفيفة)، `start-lan-windows.bat` (متاح من الموبايل على نفس الشبكة).
-- الاختبارات: `npm test`
-
-### اللي اتجرّب واللي ما اتجرّبش
-
-اتجرّب هنا في 12 ديسمبر 2026 على Node 22.24 لينكس:
-
-- `npm test`: 44 فحص من 44 ناجحة (دخول، CSRF، صلاحيات، حدود الباقات، حساب التوكنات، تصدير، حماية المسارات، ترويسات الأمان).
-- تشغيل السيرفر، إنشاء حساب المدير، `seed-demo`، الدخول من المتصفح (Chrome headless)، وتصوير شاشة المكتب. الصورة اللي فوق من التشغيل الفعلي، وفيها أربع وكلاء تجريبيين.
-
-ما اتجرّبش:
-
-- مافيش مفتاح مزوّد حقيقي. مسار المزود اتجرّب على خادم وهمي متوافق مع OpenAI، مش على DeepSeek أو OpenAI أو غيرهما.
-- مافيش Docker ولا Vercel ولا MySQL ولا ووردبريس ولا نشر على استضافة حقيقية. ملفات `deploy/` موجودة لكن ما اتشغّلتش هنا.
-- مافيش موبايل حقيقي. صفحة `/standalone` اتعرضت في متصفح بعرض موبايل بس. المستودع ما فيهوش APK.
-- مافيش اختبار حمل، ولا مراجعة أمنية خارجية.
-- مافيش تجربة لموديل محلي فعلي (llama-server أو Ollama).
-
-### الملفات الجاهزة على Drive
-
-Packaged builds and binaries are available from the project owner.
-
-- `agent-office-7.0.0.zip` نسخة السيرفر
-- `agent-office-6.0.x.apk` تطبيق أندرويد من مرحلة سابقة، مش موجود في المستودع ده
-- `agent-office-wp-0.7.0-source.zip` نسخة ووردبريس
-- خطة العمل والدراسات في مجلد `Agent-Office-Project`
-
----
-
-## English
-
-### What this is
-
-An office of AI agents. A room with desks, one per agent, each with a role, skills, an engine, a memory and a real folder on disk. A manager agent reads the request, scores every agent against the required skills and hands the work to the best match. Everything is written to an exportable audit log.
-
-It is one Node server with zero external dependencies: no `npm install`, no external database, no cloud service. Copy the folder and run `node server.js`. State lives in one file, `data/office.json`.
-
-### What works
-
-- Office view with desks, live status and token usage per agent, plus a readable card grid on phones.
-- Manager dispatch by skills, with per-agent daily token limits and plan caps enforced at run time.
-- Provider presets: DeepSeek, OpenAI, Claude, Gemini, GLM, Qwen, Kimi, Manus, OpenRouter, Groq, any OpenAI-compatible endpoint, an offline demo engine that needs no internet, and local models through llama-server, Ollama or LM Studio.
-- Per-user API keys encrypted with AES-256-GCM, never returned in full.
-- Users with three roles, subscription plans with real limits, a token calculator with alerts, a task board, and logs exportable as JSONL and CSV.
-- Arabic and English with a configurable default language.
-- A full interface, a light page at `/light`, and a phone page at `/standalone` that keeps agents, keys and history on the device, calls the provider directly and queues tasks while offline.
-
-### How to run
-
-Requirement: Node.js 18.17 or newer. No `npm install`.
-
-```bash
-node server.js
-```
-
-URL: http://localhost:4173
-
-- The first start creates an admin account, prints the password and saves it to `data/initial-admin.txt`. Change it on the Users page, then delete the file.
-- Demo data (with the server running): `node scripts/seed-demo.js`
-- Light interface: `node server.js --light`, then http://localhost:4173/light
-- Phone page: http://localhost:4173/standalone
-- Windows: `start-windows.bat` (this PC), `start-light-windows.bat` (light UI), `start-lan-windows.bat` (reachable from a phone on the same network).
-- Tests: `npm test`
-
-### What was tested and what was not
-
-Tested here on December 12, 2026, on Node 22.24 on Linux:
-
-- `npm test`: 44 of 44 checks passed (auth, CSRF, permissions, plan limits, token accounting, exports, path traversal guards, security headers).
-- Started the server, created the admin account, ran `seed-demo`, signed in from a browser (headless Chrome) and captured the office screen. The image above is that run, showing four demo agents.
-
-Not tested:
-
-- No real provider key. The provider path was tested against a local OpenAI-compatible stub, not against DeepSeek, OpenAI or any other live service.
-- No Docker, no Vercel, no MySQL, no WordPress and no deployment to a real host. The files in `deploy/` were not run here.
-- No real phone. `/standalone` was opened in a desktop browser at phone width only. This repository has no APK.
-- No load test and no external security review.
-- No real local model (llama-server or Ollama).
-
-### Files on Drive
-
-Packaged builds and binaries are available from the project owner.
-
-- `agent-office-7.0.0.zip`: the server build
-- `agent-office-6.0.x.apk`: an Android app from an earlier stage, not part of this repository
-- `agent-office-wp-0.7.0-source.zip`: the WordPress build
-- The business plan and studies are in the `Agent-Office-Project` folder
+</div>
